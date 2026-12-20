@@ -4,7 +4,7 @@
 
 Blade Orion Jam AI is an early-stage project exploring low-bandwidth, collaborative AI study rooms for students. Instead of studying alone with scattered chats, notes, and videos, a small group joins one focused "Jam" around a topic, shares doubts, gets grounded explanations, checks understanding together, and leaves with a shared recap.
 
-> **Project status:** Early pilot / planning stage. This repository currently contains the product direction and starter issues; the features below are planned, not yet live.
+> **Project status:** Early pilot prototype. The app includes a working browser-only demo for creating and joining Jams, sharing expiring invites, and trying the room study activities. Demo data is stored only in the current browser profile; it is not synced between devices or backed by Supabase.
 
 ## The problem
 
@@ -45,7 +45,16 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to view the app. Before
-submitting changes, run `npm run lint` and `npm run typecheck`.
+submitting changes, run `npm run lint`, `npm run typecheck`, and `npm test`.
+
+The app runs in **Demo mode** when opened, so room creation and study activities
+work without Supabase credentials. Create a Jam to generate an invite, or join
+the sample room with `JAM101`. Invites can be configured to expire after 1 hour,
+6 hours, 24 hours, 3 days, or 7 days, and room owners can revoke them. Demo
+profiles, rooms, and activity are saved in that browser's local storage; a
+custom invite only works in a browser profile that has the same local demo data.
+Client-side rate limits make the demo safer to explore but are not a substitute
+for server-side enforcement in a deployed multi-user service.
 
 ### Supabase study-room schema
 
@@ -68,7 +77,7 @@ instance or credentials.
 
 - [ ] Validate with student interviews and one pilot cohort/subject
 - [ ] App shell, auth, and room data model with access rules
-- [ ] Create/join Jam flow with invite links
+- [x] Browser demo for create/join Jams with expiring, revocable invite links
 - [ ] Grounded AI doubt endpoint with safety guardrails
 - [ ] Recap generation and weak-topic list
 - [ ] Pilot feedback round, then decide on public launch
