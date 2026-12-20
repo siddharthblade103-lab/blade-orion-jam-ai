@@ -25,5 +25,9 @@ jobs:
         run: npm run lint
       - name: Typecheck
         run: npm run typecheck
+      - name: Tests
+        run: npm test
       - name: Security policy tests
         run: npm run test:security
+      - name: Production build
+        run: npm run build

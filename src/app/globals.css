@@ -1885,6 +1885,138 @@ h2 {
   color: #355a42;
 }
 
+.sample-room-notice,
+.invite-demo-warning,
+.invite-cloud-note {
+  border: 1px solid #e4d7b4;
+  border-radius: 12px;
+  background: #fff9e8;
+  padding: 13px 15px;
+  color: #51472d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.invite-demo-warning {
+  margin: 14px 0;
+  border-color: #d7ad96;
+  background: #fff3ec;
+  color: #673c2e;
+}
+
+.invite-cloud-note {
+  margin: 14px 0;
+  border-color: #c9ddcd;
+  background: #f0f7f1;
+  color: #355a42;
+}
+
+.invite-owner-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.invite-owner-controls label {
+  width: 100%;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.invite-owner-controls select {
+  min-height: 42px;
+  border: 1px solid #dedbd1;
+  border-radius: 9px;
+  background: #fff;
+  padding: 0 10px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+}
+
+.reply-sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: #5a625b;
+  font-size: 10px;
+}
+
+.reply-sources > strong {
+  width: 100%;
+}
+
+.reply-sources .source-chip {
+  min-height: 30px;
+}
+
+.invite-warning {
+  margin: 12px 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.quiz-option {
+  min-height: 48px;
+}
+
+.quiz-option small {
+  display: block;
+  margin-left: auto;
+  color: #596568;
+  font-size: 9px;
+}
+
+.room-exit {
+  min-height: 44px;
+  margin-top: 14px;
+}
+
+.not-found-page {
+  display: flex;
+  min-height: 65vh;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  gap: 15px;
+}
+
+.not-found-page h1 {
+  max-width: 700px;
+}
+
+.not-found-page > p:not(.eyebrow) {
+  max-width: 520px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.cloud-badge {
+  border-color: #c9ddcd;
+  background: #f0f7f1;
+  color: #355a42;
+}
+
+.vote-button {
+  min-width: 48px;
+  min-height: 44px;
+}
+
+.site-header button,
+.site-header a,
+.button,
+.text-button,
+.back-button {
+  touch-action: manipulation;
+}
+
 .demo-footer {
   width: min(100% - 40px, 1120px);
 }
