@@ -47,6 +47,23 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000) to view the app. Before
 submitting changes, run `npm run lint` and `npm run typecheck`.
 
+### Supabase study-room schema
+
+The versioned migration in `supabase/migrations` defines profiles, rooms, room
+members, doubts, answers, and recaps. Room content is readable only by the room
+owner and invited members. Only the owner can add or remove members, and room
+ownership cannot be transferred. Members can create and manage their own
+doubts, answers, and recaps while they remain in the room.
+
+To apply the migration to a local Supabase instance, install the
+[Supabase CLI](https://supabase.com/docs/guides/cli), run `supabase start`, and
+then `supabase db reset` from the repository root. Copy `.env.example` to
+`.env.local` and replace its placeholders with the local Supabase URL and
+publishable/anon key printed by `supabase status`. Never commit real credentials.
+The database types are in `src/lib/database.types.ts`. Run
+`npm run test:security` to check the access-policy contract without a Supabase
+instance or credentials.
+
 ## Roadmap
 
 - [ ] Validate with student interviews and one pilot cohort/subject
