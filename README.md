@@ -35,6 +35,18 @@ Many students — especially those with limited money, patchy internet, or high 
 - **AI:** Retrieval over uploaded study material (pgvector) with a provider-agnostic LLM layer, caching, and rate limits
 - **Hosting:** Free/low-cost tiers first (e.g. Vercel + Supabase) for an invite-only pilot
 
+## Local development
+
+Requires Node.js 20.9 or newer and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to view the app. Before
+submitting changes, run `npm run lint` and `npm run typecheck`.
+
 ## Roadmap
 
 - [ ] Validate with student interviews and one pilot cohort/subject
