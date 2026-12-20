@@ -25,3 +25,5 @@ jobs:
         run: npm run lint
       - name: Typecheck
         run: npm run typecheck
+      - name: Security policy tests
+        run: npm run test:security
