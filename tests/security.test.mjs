@@ -6,6 +6,10 @@ const migration = await readFile(
   new URL("../supabase/migrations/20261220185000_study_room_data_model.sql", import.meta.url),
   "utf8",
 );
+const inviteMigration = await readFile(
+  new URL("../supabase/migrations/20261220192000_invites_votes_and_ai_fields.sql", import.meta.url),
+  "utf8",
+);
 
 const tableNames = ["profiles", "rooms", "room_members", "doubts", "answers", "recaps"];
 
@@ -75,4 +79,17 @@ test("two distinct users have different room-content access under the membership
     assert.equal(canReadRoomContent(memberId, ownerId, [memberId]), true);
     assert.equal(canReadRoomContent(outsiderId, ownerId, [memberId]), false);
   }
+});
+
+test("invite and vote tables are private and secured by row-level policies", () => {
+  for (const table of ["room_invites", "helpful_votes", "room_invite_attempts", "room_quiz_responses"]) {
+    assert.match(inviteMigration, new RegExp(`CREATE TABLE public\\.${table} \\(`));
+    assert.match(inviteMigration, new RegExp(`ALTER TABLE public\\.${table} ENABLE ROW LEVEL SECURITY;`));
+  }
+  assert.match(inviteMigration, /CREATE OR REPLACE FUNCTION public\.join_room_with_invite/);
+  assert.match(inviteMigration, /CREATE OR REPLACE FUNCTION public\.create_room_invite/);
+  assert.match(inviteMigration, /CREATE OR REPLACE FUNCTION public\.toggle_helpful_vote/);
+  assert.match(inviteMigration, /GRANT EXECUTE ON FUNCTION public\.join_room_with_invite\(text\) TO authenticated/);
+  assert.match(inviteMigration, /ON CONFLICT \(room_id, user_id\) DO NOTHING/);
+  assert.match(inviteMigration, /UNIQUE \(answer_id, user_id\)/);
 });
